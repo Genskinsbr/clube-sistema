@@ -14,7 +14,7 @@ body{
   margin:0;
   background: radial-gradient(1200px 900px at 50% -20%, rgba(255,255,255,0.10), transparent 55%), var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-family: "ArchivoCustom", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
 
 .topbar{
@@ -46,7 +46,9 @@ body{
   border-radius: 999px;
 }
 
-.controls input[type="range"]{ width: 120px; }
+.controls input[type="range"]{
+  width:120px;
+}
 
 .controls select,
 .controls input[type="number"]{
@@ -58,7 +60,9 @@ body{
   outline: none;
 }
 
-.chk{ padding-right: 14px; }
+.chk{
+  padding-right:14px;
+}
 
 .btn{
   background: rgba(255,255,255,0.10);
@@ -69,9 +73,18 @@ body{
   cursor: pointer;
   font-size: 12px;
 }
-.btn:hover{ background: rgba(255,255,255,0.14); }
-.btn.ghost{ background: rgba(255,255,255,0.04); }
-.btn.small{ padding: 7px 10px; }
+
+.btn:hover{
+  background: rgba(255,255,255,0.14);
+}
+
+.btn.ghost{
+  background: rgba(255,255,255,0.04);
+}
+
+.btn.small{
+  padding: 7px 10px;
+}
 
 .hint{
   margin-top: 8px;
@@ -121,7 +134,7 @@ body{
 }
 
 .panelTitle{
-  font-family: "parabolica", system-ui, sans-serif;
+  font-family: "ArchivoCustom", system-ui, sans-serif;
   letter-spacing: 0.02em;
   font-size: 14px;
   margin-bottom: 10px;
@@ -157,6 +170,7 @@ body{
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .panelRow.wrap .btn{
   flex: 1 1 auto;
 }
@@ -179,7 +193,9 @@ body{
   outline: none;
 }
 
-.overlayItem:active{ cursor: grabbing; }
+.overlayItem:active{
+  cursor: grabbing;
+}
 
 .textItem .inner{
   white-space: pre-wrap;
@@ -193,9 +209,14 @@ body{
   cursor: text;
   user-select: text;
 }
-.textItem.editing .inner{ user-select: text; }
 
-.assetItem{ cursor: grab; }
+.textItem.editing .inner{
+  user-select: text;
+}
+
+.assetItem{
+  cursor: grab;
+}
 
 .assetWrap{
   position: relative;
@@ -233,20 +254,51 @@ body{
 }
 
 .overlayHandle{
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
+  width:10px;
+  height:10px;
+  border-radius:999px;
   background: rgba(255,255,255,0.95);
   position:absolute;
   pointer-events:auto;
 }
 
-.overlayHandle.left{ left: -5px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
-.overlayHandle.right{ right: -5px; top: 50%; transform: translateY(-50%); cursor: ew-resize; }
-.overlayHandle.tl{ left: -5px; top: -5px; cursor: nwse-resize; }
-.overlayHandle.tr{ right: -5px; top: -5px; cursor: nesw-resize; }
-.overlayHandle.bl{ left: -5px; bottom: -5px; cursor: nesw-resize; }
-.overlayHandle.br{ right: -5px; bottom: -5px; cursor: nwse-resize; }
+.overlayHandle.left{
+  left:-5px;
+  top:50%;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+
+.overlayHandle.right{
+  right:-5px;
+  top:50%;
+  transform: translateY(-50%);
+  cursor: ew-resize;
+}
+
+.overlayHandle.tl{
+  left:-5px;
+  top:-5px;
+  cursor: nwse-resize;
+}
+
+.overlayHandle.tr{
+  right:-5px;
+  top:-5px;
+  cursor: nesw-resize;
+}
+
+.overlayHandle.bl{
+  left:-5px;
+  bottom:-5px;
+  cursor: nesw-resize;
+}
+
+.overlayHandle.br{
+  right:-5px;
+  bottom:-5px;
+  cursor: nwse-resize;
+}
 
 .assetsUi{
   margin-top: 12px;
@@ -255,7 +307,7 @@ body{
 }
 
 .assetsTitle{
-  font-family: "parabolica", system-ui, sans-serif;
+  font-family: "ArchivoCustom", system-ui, sans-serif;
   letter-spacing: 0.02em;
   font-size: 12px;
   color: rgba(255,255,255,0.80);
@@ -270,20 +322,37 @@ body{
 }
 
 .assetsSelect{
-  flex: 1 1 auto;
+  flex:1 1 auto;
   background: rgba(0,0,0,0.35);
   color: var(--text);
   border: 1px solid var(--stroke2);
   border-radius: 10px;
   padding: 6px 8px;
-  outline: none;
+  outline:none;
+}
+
+/* FONTES */
+
+@font-face{
+  font-family: "ArchivoCustom";
+  src: url("../fonts/Archivo-Regular.ttf") format("truetype");
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
 }
 
 @font-face{
-  font-family: "Mythshire";
-  src: url("../fonts/MythshireRegular.woff2") format("woff2"),
-       url("../fonts/MythshireRegular.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+  font-family: "ArchivoCustom";
+  src: url("../fonts/Archivo-Medium.ttf") format("truetype");
+  font-weight:500;
+  font-style:normal;
+  font-display:swap;
+}
+
+@font-face{
+  font-family: "ArchivoCustom";
+  src: url("../fonts/Archivo-Bold.ttf") format("truetype");
+  font-weight:700;
+  font-style:normal;
+  font-display:swap;
 }

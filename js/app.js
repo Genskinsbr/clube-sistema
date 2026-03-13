@@ -1607,7 +1607,19 @@
     ctx2.font = `${ov.size}px ${fam}`;
     ctx2.textBaseline = "top";
     ctx2.textAlign = ov.align || "center";
-    ctx2.fillText(ov.text || "", px.x, px.y);
+
+    const lines = String(ov.text || "").split("\n");
+    const lineHpx = ov.size * (ov.lineH || 1.08);
+
+    let drawX = px.x;
+    if (ov.align === "left") drawX = px.x;
+    if (ov.align === "center") drawX = px.x;
+    if (ov.align === "right") drawX = px.x;
+
+    for (let i = 0; i < lines.length; i++) {
+      ctx2.fillText(lines[i], drawX, px.y + i * lineHpx);
+    }
+
     ctx2.restore();
   }
 
@@ -1872,6 +1884,82 @@
     state.assets.uiReady = true;
     state.assets.selectEl = select;
     state.assets.addBtn = btn;
+  }
+
+  function exportPNG() {
+    const out = document.createElement("canvas");
+    out.width = Math.max(1, state.screenW);
+    out.height = Math.max(1, state.screenH);
+    const outCtx = out.getContext("2d", { alpha: true });
+
+    const p = getParamsFromUI();
+    const timeSec = state.paused ? state.pauseTimeSec : state.lastTimeSec;
+    const lines = renderFrame(outCtx, out.width, out.height, timeSec, p, makeLayoutState(), false);
+    drawOverlaysToCanvas(outCtx, lines, out.width, out.height);
+
+    const link = document.createElement("a");
+    link.href = out.toDataURL("image/png");
+    link.download = "clube-frame.png";
+    link.click();
+  }
+
+  let recorder = null;
+  let recordedChunks = [];
+  let recordStopTimer = null;
+
+  function startRecording() {
+    if (recorder) return;
+
+    const fps = parseInt(ui.recFps.value || "60", 10);
+    const stream = canvas.captureStream(fps);
+
+    let mimeType = "";
+    if (MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) {
+      mimeType = "video/webm;codecs=vp9";
+    } else if (MediaRecorder.isTypeSupported("video/webm;codecs=vp8")) {
+      mimeType = "video/webm;codecs=vp8";
+    } else if (MediaRecorder.isTypeSupported("video/webm")) {
+      mimeType = "video/webm";
+    }
+
+    recorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+    recordedChunks = [];
+
+    recorder.ondataavailable = (e) => {
+      if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: recorder?.mimeType || "video/webm" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "clube-rec.webm";
+      link.click();
+      URL.revokeObjectURL(url);
+
+      recorder = null;
+      recordedChunks = [];
+      ui.recStart.disabled = false;
+      ui.recStop.disabled = true;
+    };
+
+    recorder.start();
+    ui.recStart.disabled = true;
+    ui.recStop.disabled = false;
+
+    const secs = parseInt(ui.recSeconds.value || "15", 10);
+    clearTimeout(recordStopTimer);
+    recordStopTimer = setTimeout(() => {
+      stopRecording();
+    }, secs * 1000);
+  }
+
+  function stopRecording() {
+    clearTimeout(recordStopTimer);
+    if (recorder && recorder.state !== "inactive") {
+      recorder.stop();
+    }
   }
 
   function init() {
