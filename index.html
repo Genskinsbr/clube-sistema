@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CLUBE Sistema | Grid Motion</title>
+
+  <link rel="stylesheet" href="https://use.typekit.net/fpo6rzz.css">
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="controls">
+      <label class="chk">
+        <input id="gridToggle" type="checkbox" checked />
+        Grid
+      </label>
+
+      <label>
+        Opacidade grid
+        <input id="gridOpacity" type="range" min="0" max="1" step="0.01" value="0.28" />
+      </label>
+
+      <label>
+        Aspect
+        <select id="aspect">
+          <option value="reels">Reels 9:16</option>
+          <option value="feed" selected>Feed 4:5</option>
+          <option value="horiz">Horizontal 16:9</option>
+          <option value="square">Square 1:1</option>
+        </select>
+      </label>
+
+      <label>
+        Fit mídia
+        <select id="fitMode">
+          <option value="contain" selected>Contain</option>
+          <option value="cover">Cover</option>
+        </select>
+      </label>
+
+      <label>
+        Motion (gradiente)
+        <select id="motionMode">
+          <option value="drift" selected>Drift</option>
+          <option value="pulse">Pulse</option>
+          <option value="sweep">Sweep</option>
+          <option value="orbit">Orbit</option>
+        </select>
+      </label>
+
+      <label>
+        Motion tint grad
+        <select id="tintMotion">
+          <option value="none" selected>Nenhum</option>
+          <option value="cycleY">Cycle vertical</option>
+          <option value="cycleX">Cycle horizontal</option>
+          <option value="bandsY">Bandas verticais</option>
+          <option value="bandsX">Bandas horizontais</option>
+          <option value="pingpong">Ping pong</option>
+          <option value="shuffle">Shuffle</option>
+        </select>
+      </label>
+
+      <label>
+        Motion tint mídia
+        <select id="mediaTintMotion">
+          <option value="none" selected>Nenhum</option>
+          <option value="cycleY">Cycle vertical</option>
+          <option value="cycleX">Cycle horizontal</option>
+          <option value="bandsY">Bandas verticais</option>
+          <option value="bandsX">Bandas horizontais</option>
+          <option value="pingpong">Ping pong</option>
+          <option value="shuffle">Shuffle</option>
+        </select>
+      </label>
+
+      <label>
+        Motion tint overlay
+        <select id="overlayTintMotion">
+          <option value="none" selected>Nenhum</option>
+          <option value="cycleY">Cycle vertical</option>
+          <option value="cycleX">Cycle horizontal</option>
+          <option value="bandsY">Bandas verticais</option>
+          <option value="bandsX">Bandas horizontais</option>
+          <option value="pingpong">Ping pong</option>
+          <option value="shuffle">Shuffle</option>
+          <option value="flash">Flash</option>
+        </select>
+      </label>
+
+      <label>
+        Duração tint
+        <input id="tintDuration" type="range" min="0.8" max="12" step="0.1" value="2.8" />
+      </label>
+
+      <label>
+        Opac mídia tint
+        <input id="mediaTintOpacity" type="range" min="0" max="1" step="0.01" value="0.26" />
+      </label>
+
+      <label>
+        Opac overlay tint
+        <input id="overlayTintOpacity" type="range" min="0" max="1" step="0.01" value="0.22" />
+      </label>
+
+      <label>
+        Motion (cena)
+        <select id="sceneMode">
+          <optgroup label="Push">
+            <option value="none" selected>Nenhum</option>
+            <option value="pushRight">Push direita</option>
+            <option value="pushLeft">Push esquerda</option>
+            <option value="pushUp">Push cima</option>
+            <option value="pushDown">Push baixo</option>
+          </optgroup>
+          <optgroup label="Carousel">
+            <option value="carouselX">Carousel horizontal</option>
+            <option value="carouselY">Carousel vertical</option>
+          </optgroup>
+          <optgroup label="Reveal">
+            <option value="revealX">Reveal horizontal</option>
+            <option value="revealY">Reveal vertical</option>
+          </optgroup>
+          <optgroup label="Split">
+            <option value="splitX">Split horizontal</option>
+            <option value="splitY">Split vertical</option>
+          </optgroup>
+          <optgroup label="Editorial">
+            <option value="coverNextX">Cover next X</option>
+            <option value="coverNextY">Cover next Y</option>
+            <option value="wipeX">Wipe X</option>
+            <option value="wipeY">Wipe Y</option>
+          </optgroup>
+        </select>
+      </label>
+
+      <label>
+        Duração cena
+        <input id="sceneDuration" type="range" min="0.8" max="12" step="0.1" value="3.4" />
+      </label>
+
+      <label>
+        Paleta
+        <select id="paletteA">
+          <option value="vermelho">Vermelho</option>
+          <option value="azul" selected>Azul</option>
+          <option value="verde">Verde</option>
+          <option value="neutro">Neutro</option>
+        </select>
+      </label>
+
+      <label>
+        Velocidade
+        <input id="speed" type="range" min="0" max="2.5" step="0.01" value="1.0" />
+      </label>
+
+      <label>
+        Contraste
+        <input id="contrast" type="range" min="0" max="2" step="0.01" value="1.0" />
+      </label>
+
+      <label>
+        Luz
+        <input id="light" type="range" min="0" max="2" step="0.01" value="1.0" />
+      </label>
+
+      <label>
+        Tilt 3D
+        <input id="tilt3d" type="range" min="0" max="1" step="0.01" value="0.35" />
+      </label>
+
+      <label>
+        Complexidade
+        <input id="complexity" type="range" min="1" max="14" step="1" value="9" />
+      </label>
+
+      <label>
+        Grid motion
+        <select id="layoutMode">
+          <option value="morph" selected>Morph editorial</option>
+          <option value="quadrant">Quadrante</option>
+          <option value="ripple">Ripple</option>
+          <option value="stripeV">Faixa vertical</option>
+          <option value="stripeH">Faixa horizontal</option>
+          <option value="twoCols">Duas colunas</option>
+          <option value="twoRows">Duas faixas</option>
+          <option value="frameCenter">Frame centro</option>
+          <option value="frameCorner">Frame canto</option>
+          <option value="ladder">Ladder</option>
+          <option value="scrollX">Scroll X</option>
+          <option value="scrollY">Scroll Y</option>
+          <option value="scrollXY">Scroll XY</option>
+        </select>
+      </label>
+
+      <label>
+        Direção
+        <select id="layoutDir">
+          <option value="right" selected>Direita</option>
+          <option value="left">Esquerda</option>
+          <option value="down">Baixo</option>
+          <option value="up">Cima</option>
+        </select>
+      </label>
+
+      <label>
+        Intensidade grid
+        <input id="layoutAmt" type="range" min="0" max="1" step="0.01" value="0.35" />
+      </label>
+
+      <label>
+        Suavização
+        <input id="layoutSmooth" type="range" min="0" max="1" step="0.01" value="0.72" />
+      </label>
+
+      <button id="regen" class="btn">Gerar composição</button>
+      <button id="reset" class="btn ghost">Reset</button>
+      <button id="pauseBtn" class="btn ghost">Pausar</button>
+      <button id="exportPng" class="btn ghost">Export PNG</button>
+
+      <label>
+        Duração export
+        <input id="recSeconds" type="number" min="1" max="60" step="1" value="15" style="width:64px" />
+      </label>
+
+      <label>
+        FPS
+        <select id="recFps">
+          <option value="30">30</option>
+          <option value="60" selected>60</option>
+        </select>
+      </label>
+
+      <label>
+        Resolução
+        <select id="recRes">
+          <option value="720">720p</option>
+          <option value="1080" selected>Full HD 1080p</option>
+          <option value="2160">4K 2160p</option>
+        </select>
+      </label>
+
+      <button id="recStart" class="btn">REC</button>
+      <button id="recStop" class="btn ghost" disabled>STOP</button>
+    </div>
+
+    <div class="hint">
+      Clique num bloco para selecionar. Arraste imagem ou vídeo para um bloco. Use Pausar para editar estático e exportar PNG.
+    </div>
+  </header>
+
+  <main class="stageWrap">
+    <div id="stage" class="stage">
+      <canvas id="canvas"></canvas>
+      <div id="textHud" class="textHud"></div>
+    </div>
+
+    <aside class="panel">
+      <div class="panelCard">
+        <div class="panelTitle">Seleção</div>
+        <div class="panelRow"><span>Célula</span><strong id="selId">nenhuma</strong></div>
+        <div class="panelRow"><span>Tipo</span><strong id="selType">-</strong></div>
+        <div class="panelRow"><span>Arquivo</span><strong id="selName">-</strong></div>
+
+        <div class="panelTitle" style="margin-top:12px">Editar bloco</div>
+
+        <label style="display:block;margin-top:8px">
+          Paleta da cor
+          <select id="cellPalette"></select>
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Cor do bloco
+          <select id="cellColor"></select>
+        </label>
+
+        <div class="panelRow wrap" style="margin-top:10px">
+          <button id="applyCellColor" class="btn small">Aplicar cor</button>
+          <button id="autoCell" class="btn small ghost">Voltar automático</button>
+          <button id="clearCell" class="btn small ghost">Remover mídia</button>
+        </div>
+
+        <div class="panelTitle small">Assets</div>
+        <div id="assetsMount"></div>
+
+        <label style="display:block;margin-top:8px">
+          Categoria tint
+          <select id="assetTintMode">
+            <option value="original" selected>Original</option>
+            <option value="flat">Flat</option>
+            <option value="lumaDiff">Luma Difference</option>
+          </select>
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Cor do asset
+          <select id="assetTint">
+            <option value="#ffffff" selected>Branco</option>
+            <option value="#000000">Preto</option>
+            <option value="#ff0016">Vermelho</option>
+            <option value="#00bd64">Verde</option>
+            <option value="#54b7dc">Azul</option>
+            <option value="#9c9d9d">Neutro</option>
+          </select>
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Opacidade asset
+          <input id="assetOpacity" type="range" min="0" max="1" step="0.01" value="1" />
+        </label>
+
+        <div class="panelTitle small">Texto</div>
+
+        <div class="panelRow wrap">
+          <button id="addText" class="btn small">+ Texto</button>
+          <button id="deleteText" class="btn small ghost">Deletar</button>
+        </div>
+
+        <label style="display:block;margin-top:8px">
+          Fonte
+          <select id="textFont">
+            <option value="parabolica" selected>Parabolica</option>
+            <option value="mythshire">Mythshire</option>
+          </select>
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Tamanho
+          <input id="textSize" type="range" min="10" max="220" step="1" value="72" />
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Largura caixa
+          <input id="textBoxW" type="range" min="60" max="900" step="1" value="520" />
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Line height
+          <input id="textLineH" type="range" min="0.8" max="2.0" step="0.01" value="1.08" />
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Cor
+          <input id="textColor" type="color" value="#ffffff" />
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Opacidade
+          <input id="textOpacity" type="range" min="0" max="1" step="0.01" value="1" />
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Tracking
+          <input id="textTracking" type="range" min="-0.08" max="0.25" step="0.001" value="0" />
+        </label>
+
+        <label style="display:block;margin-top:8px">
+          Alinhamento
+          <select id="textAlign">
+            <option value="left">Esquerda</option>
+            <option value="center" selected>Centro</option>
+            <option value="right">Direita</option>
+          </select>
+        </label>
+
+        <div class="panelRow wrap" style="margin-top:10px">
+          <button id="bringFront" class="btn small ghost">Frente</button>
+          <button id="sendBack" class="btn small ghost">Fundo</button>
+        </div>
+
+        <div class="panelRow" style="margin-top:10px; opacity:0.85">
+          Dica: duplo clique para editar. Arraste para mover. Use as alças para redimensionar.
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
